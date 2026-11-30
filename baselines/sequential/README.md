@@ -20,7 +20,7 @@ I used three categories from the Amazon Review 2023 dataset (Hou et al., 2024), 
 | Musical Instruments | 57,439 | 24,587 | 506,513 |
 | Industrial & Scientific | 50,985 | 25,848 | 409,535 |
 
-The datasets were originally formatted by the ETEGRec project (Chen et al., 2024) and converted to the standard sequential recommendation format used here.
+The datasets were originally formatted by the ETEGRec project (Liu et al., SIGIR 2025) and converted to the standard sequential recommendation format used here.
 
 ## Project structure
 
@@ -36,7 +36,6 @@ The datasets were originally formatted by the ETEGRec project (Chen et al., 2024
 ├── download_data.py       # downloads raw Amazon Review data
 ├── convert_etegrec.py     # converts ETEGRec JSONL format to baseline format
 ├── pipeline.py            # runs the full training pipeline sequentially
-├── summarize.py           # aggregates result files into a summary table
 ├── run_all.sh             # end-to-end shell script (download -> train -> eval)
 └── run_etegrec_pipeline.sh
 ```
@@ -98,4 +97,4 @@ SASRec consistently outperforms GRU4Rec across all three datasets, which aligns 
 - Kang, W.-C., & McAuley, J. (2018). Self-attentive sequential recommendation. *IEEE ICDM*. https://doi.org/10.1109/ICDM.2018.00035
 - Hidasi, B., Karatzoglou, A., Baltrunas, L., & Tikk, D. (2016). Session-based recommendations with recurrent neural networks. *ICLR*. https://arxiv.org/abs/1511.06939
 - Hou, Y., Mu, S., Zhao, W. X., Li, Y., Ding, B., & Wen, J.-R. (2024). Bridging language and items for retrieval and recommendation. *arXiv*. https://arxiv.org/abs/2403.03952
-- Chen, H., et al. (2024). ETEGRec: End-to-End Generative Sequential Recommendation with Next-Token Prediction. *arXiv*. https://arxiv.org/abs/2408.16143
+- Liu, E., Zheng, B., Ling, C., Hu, L., Li, H., & Zhao, W. X. (2025). Generative recommender with end-to-end learnable item tokenization. *SIGIR*. https://doi.org/10.1145/3726302.3729989

@@ -51,3 +51,10 @@ outputs/minh_report_package_*.tar.gz
 .DS_Store
 .vscode/
 .idea/
+
+# Data / artifacts hosted on Hugging Face (see README)
+data/
+checkpoints/
+*.npy
+baselines/sequential/data/
+baselines/sequential/checkpoints/

@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Sports-analog dataset == "game" (Beauty-analog == "scientific").
-# Single-GPU run pinned to CUDA device 7. Logs go under ./logs/.
+# Single-GPU run (set CUDA_VISIBLE_DEVICES to choose the device). Logs go under ./logs/.
 DATASET=game
 
 mkdir -p logs
 TS=$(date +"%Y%m%d_%H%M%S")
 
-CUDA_VISIBLE_DEVICES=7 accelerate launch --config_file accelerate_config_ddp.yaml main.py \
+CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} accelerate launch --config_file accelerate_config_ddp.yaml main.py \
     --config ./config/${DATASET}.yaml \
     --lr_rec=0.005 \
     --lr_id=0.0001 \

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# Minh's ablation study — SCIENTIFIC dataset only.
+# Component ablation study — Scientific dataset only.
 # Removes one SEA-Rec loss/component at a time and trains end-to-end.
 #
 # IMPORTANT (honesty / labeling):
@@ -13,14 +13,14 @@
 #     co-training (pretrain) phase; finetune uses code_loss only. So the budget
 #     keeps a real pretrain phase (warm_epoch small) for the ablation to bite.
 #
-# Runs SEQUENTIALLY on one GPU (CUDA device 7). Never in parallel.
+# Runs SEQUENTIALLY on one GPU. Never in parallel.
 # Each variant writes its own tee'd log + a .done marker on success.
 # ============================================================================
 set -u
 cd "$(dirname "$0")/.."          # repo root
 mkdir -p logs outputs
 
-GPU=${GPU:-7}
+GPU=${GPU:-0}
 CFG=./config/scientific.yaml
 
 # ---- shared reduced budget (edit here to lengthen/shorten the whole sweep) ----
@@ -54,7 +54,7 @@ run_variant () {
   fi
 }
 
-echo "############ Minh scientific ablation sweep (run_type=short) ############"
+echo "############ Scientific ablation sweep (run_type=short) ############"
 echo "budget: pretrain ${PRE_EPOCHS}/early ${PRE_EARLY}/warm ${WARM} ; finetune ${FT_EPOCHS}/early ${FT_EARLY} ; eval_step ${EVAL_STEP}"
 
 # A. Full SEA-Rec (short baseline: all losses + feature adapter)
