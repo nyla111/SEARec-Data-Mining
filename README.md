@@ -55,6 +55,8 @@ All metrics use full-catalog ranking on the test split: the target is ranked aga
 
 BPR-MF is the mean over 3 seeds ([outputs/bprmf_scientific_suite.md](outputs/bprmf_scientific_suite.md)).
 
+Training logs for the SEARec runs and ablations are in [outputs/training_logs/](outputs/training_logs/).
+
 **Further findings**
 
 - **Fine-tuning matters.** End-to-end fine-tuning after pre-training improves Industrial & Scientific by +29% Recall@10 and +33% NDCG@10.
@@ -120,8 +122,9 @@ Large files are not tracked in Git.
 ### Training
 
 ```bash
-bash run.sh          # Industrial & Scientific
-bash run_game.sh     # Video Games
+bash run.sh               # Industrial & Scientific
+bash run_game.sh          # Video Games
+bash run_instrument.sh    # Musical Instruments
 ```
 
 To pre-train the RQ-VAE tokenizer:
